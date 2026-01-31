@@ -89,17 +89,9 @@ export async function getActivityDetails(args: {
   athlete_id?: string;
   api_key?: string;
 }) {
-  const config = getConfig();
-
-  // Resolve athlete ID
-  const [athleteIdToUse, error] = resolveAthleteId(args.athlete_id, config.athleteId);
-  if (error) {
-    return error;
-  }
-
-  // Call the Intervals.icu API
+  // Call the Intervals.icu API (no athlete_id needed for this endpoint)
   const result = await makeIntervalsRequest<Activity>(
-    `/athlete/${athleteIdToUse}/activities/${args.activity_id}`,
+    `/activity/${args.activity_id}`,
     args.api_key
   );
 
@@ -120,17 +112,9 @@ export async function getActivityIntervals(args: {
   athlete_id?: string;
   api_key?: string;
 }) {
-  const config = getConfig();
-
-  // Resolve athlete ID
-  const [athleteIdToUse, error] = resolveAthleteId(args.athlete_id, config.athleteId);
-  if (error) {
-    return error;
-  }
-
-  // Call the Intervals.icu API
-  const result = await makeIntervalsRequest<any[]>(
-    `/athlete/${athleteIdToUse}/activities/${args.activity_id}/intervals`,
+  // Call the Intervals.icu API (no athlete_id needed for this endpoint)
+  const result = await makeIntervalsRequest<any>(
+    `/activity/${args.activity_id}/intervals`,
     args.api_key
   );
 
@@ -139,8 +123,22 @@ export async function getActivityIntervals(args: {
     return `Error fetching activity intervals: ${(result as ApiError).message}`;
   }
 
-  // Format the output
-  return formatIntervals(result as any[]);
+  // Check if we have interval data
+  if (!result || typeof result !== 'object') {
+    return `No interval data found for activity ${args.activity_id}.`;
+  }
+
+  // Check if the result contains expected fields
+  if (!result.icu_intervals && !result.icu_groups) {
+    return `No interval data or unrecognized format for activity ${args.activity_id}.`;
+  }
+
+  // Format the output - pass the intervals array to formatIntervals
+  if (result.icu_intervals && Array.isArray(result.icu_intervals)) {
+    return formatIntervals(result.icu_intervals);
+  }
+
+  return `No intervals found for activity ${args.activity_id}.`;
 }
 
 /**
@@ -152,20 +150,12 @@ export async function getActivityStreams(args: {
   api_key?: string;
   types?: string[];
 }) {
-  const config = getConfig();
-
-  // Resolve athlete ID
-  const [athleteIdToUse, error] = resolveAthleteId(args.athlete_id, config.athleteId);
-  if (error) {
-    return error;
-  }
-
   // Build the streams parameter
   const streamTypes = args.types?.join(',') || 'watts,heartrate,altitude,cadence,velocity_smooth';
   
-  // Call the Intervals.icu API
+  // Call the Intervals.icu API (no athlete_id needed for this endpoint)
   const result = await makeIntervalsRequest<any>(
-    `/athlete/${athleteIdToUse}/activities/${args.activity_id}/streams`,
+    `/activity/${args.activity_id}/streams`,
     args.api_key,
     { types: streamTypes }
   );
