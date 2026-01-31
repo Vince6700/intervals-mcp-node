@@ -173,7 +173,11 @@ GPL-3.0-only
 
 ## Author
 
-Marc Vilanova
+Vincent Racelle
+
+## Credits
+
+This project is inspired by and based on the [Python implementation](https://github.com/mvilanova/intervals-mcp-server) by Marc Vilanova.
 
 ## Contributing
 

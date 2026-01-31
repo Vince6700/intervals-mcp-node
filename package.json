@@ -23,7 +23,7 @@
     "mcp",
     "ai"
   ],
-  "author": "Marc Vilanova",
+  "author": "Vincent Racelle",
   "license": "GPL-3.0-only",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.25.3",
