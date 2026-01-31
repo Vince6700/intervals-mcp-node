@@ -7,7 +7,7 @@ import { Activity, Event, WellnessEntry } from '../types.js';
 /**
  * Format an activity summary for display.
  */
-export function formatActivitySummary(activity: Activity): string {
+export function formatActivitySummary(activity: Activity) {
   const lines: string[] = [];
 
   // Basic info
@@ -72,7 +72,7 @@ export function formatActivitySummary(activity: Activity): string {
 /**
  * Format an event summary for display.
  */
-export function formatEventSummary(event: Event): string {
+export function formatEventSummary(event: Event) {
   const lines: string[] = [];
 
   lines.push(`Event: ${event.name}`);
@@ -105,14 +105,14 @@ export function formatEventSummary(event: Event): string {
 /**
  * Format event details for display.
  */
-export function formatEventDetails(event: Event): string {
+export function formatEventDetails(event: Event) {
   return formatEventSummary(event);
 }
 
 /**
  * Format a wellness entry for display.
  */
-export function formatWellnessEntry(entry: WellnessEntry): string {
+export function formatWellnessEntry(entry: WellnessEntry) {
   const lines: string[] = [];
 
   if (entry.date) {
@@ -184,7 +184,7 @@ export function formatWellnessEntry(entry: WellnessEntry): string {
 /**
  * Format activity intervals for display.
  */
-export function formatIntervals(intervals: any[]): string {
+export function formatIntervals(intervals: any[]) {
   if (!intervals || intervals.length === 0) {
     return 'No intervals found';
   }

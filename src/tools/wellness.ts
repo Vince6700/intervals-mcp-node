@@ -18,7 +18,7 @@ export async function getWellnessData(args: {
   api_key?: string;
   start_date?: string;
   end_date?: string;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID

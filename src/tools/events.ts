@@ -13,7 +13,7 @@ import { resolveAthleteId, resolveDateParams, validateDate } from '../utils/vali
 /**
  * Resolve workout type from name
  */
-function resolveWorkoutType(name: string | undefined, workoutType: string | undefined): string {
+function resolveWorkoutType(name: string | undefined, workoutType: string | undefined) {
   if (workoutType) {
     return workoutType;
   }
@@ -45,7 +45,7 @@ export async function getEvents(args: {
   start_date?: string;
   end_date?: string;
   category?: string;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID
@@ -105,7 +105,7 @@ export async function getEventById(args: {
   event_id: string;
   athlete_id?: string;
   api_key?: string;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID
@@ -141,7 +141,7 @@ export async function addEvent(args: {
   description?: string;
   moving_time?: number;
   distance?: number;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID

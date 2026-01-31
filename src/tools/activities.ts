@@ -20,7 +20,7 @@ export async function getActivities(args: {
   end_date?: string;
   include_unnamed?: boolean;
   limit?: number;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID
@@ -88,7 +88,7 @@ export async function getActivityDetails(args: {
   activity_id: string;
   athlete_id?: string;
   api_key?: string;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID
@@ -119,7 +119,7 @@ export async function getActivityIntervals(args: {
   activity_id: string;
   athlete_id?: string;
   api_key?: string;
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID
@@ -151,7 +151,7 @@ export async function getActivityStreams(args: {
   athlete_id?: string;
   api_key?: string;
   types?: string[];
-}): Promise<string> {
+}) {
   const config = getConfig();
 
   // Resolve athlete ID

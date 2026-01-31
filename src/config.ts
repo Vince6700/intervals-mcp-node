@@ -25,7 +25,7 @@ let configInstance: Config | null = null;
 /**
  * Load configuration from environment variables.
  */
-export function loadConfig(): Config {
+export function loadConfig() {
   const config = configSchema.parse({
     apiKey: process.env.API_KEY || '',
     athleteId: process.env.ATHLETE_ID || '',
@@ -40,7 +40,7 @@ export function loadConfig(): Config {
 /**
  * Get the configuration instance (singleton pattern).
  */
-export function getConfig(): Config {
+export function getConfig() {
   if (!configInstance) {
     configInstance = loadConfig();
   }
@@ -50,6 +50,6 @@ export function getConfig(): Config {
 /**
  * Reset the configuration instance (useful for testing).
  */
-export function resetConfig(): void {
+export function resetConfig() {
   configInstance = null;
 }

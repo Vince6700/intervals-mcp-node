@@ -5,7 +5,7 @@
 /**
  * Validate an athlete ID format.
  */
-export function validateAthleteId(athleteId: string): void {
+export function validateAthleteId(athleteId: string) {
   if (!athleteId || typeof athleteId !== 'string' || athleteId.trim() === '') {
     throw new Error('Invalid athlete ID: must be a non-empty string');
   }
@@ -14,25 +14,25 @@ export function validateAthleteId(athleteId: string): void {
 /**
  * Resolve the athlete ID to use (provided or from config).
  */
-export function resolveAthleteId(athleteId: string | null | undefined, configAthleteId: string): [string | null, string | null] {
+export function resolveAthleteId(athleteId: string | null | undefined, configAthleteId: string) {
   const athleteIdToUse = athleteId || configAthleteId;
 
   if (!athleteIdToUse) {
-    return [null, 'Error: athlete_id is required but was not provided and ATHLETE_ID is not set in environment variables.'];
+    return [null, 'Error: athlete_id is required but was not provided and ATHLETE_ID is not set in environment variables.'] as const;
   }
 
   try {
     validateAthleteId(athleteIdToUse);
-    return [athleteIdToUse, null];
+    return [athleteIdToUse, null] as const;
   } catch (error) {
-    return [null, `Error: ${(error as Error).message}`];
+    return [null, `Error: ${(error as Error).message}`] as const;
   }
 }
 
 /**
  * Validate a date string in YYYY-MM-DD format.
  */
-export function validateDate(dateStr: string): boolean {
+export function validateDate(dateStr: string) {
   const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
   if (!dateRegex.test(dateStr)) {
     return false;
@@ -45,7 +45,7 @@ export function validateDate(dateStr: string): boolean {
 /**
  * Get default date range (30 days ago to today).
  */
-export function getDefaultDateRange(): { startDate: string; endDate: string } {
+export function getDefaultDateRange() {
   const endDate = new Date();
   const startDate = new Date();
   startDate.setDate(startDate.getDate() - 30);
@@ -62,7 +62,7 @@ export function getDefaultDateRange(): { startDate: string; endDate: string } {
 export function resolveDateParams(
   startDate: string | null | undefined,
   endDate: string | null | undefined
-): [string, string] {
+) {
   const defaults = getDefaultDateRange();
 
   const resolvedStartDate = startDate || defaults.startDate;
@@ -76,5 +76,5 @@ export function resolveDateParams(
     throw new Error(`Invalid end_date format: ${resolvedEndDate}. Expected YYYY-MM-DD.`);
   }
 
-  return [resolvedStartDate, resolvedEndDate];
+  return [resolvedStartDate, resolvedEndDate] as const;
 }

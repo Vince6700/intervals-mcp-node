@@ -14,7 +14,7 @@ let axiosInstance: AxiosInstance | null = null;
 /**
  * Get or create the Axios instance for making API requests.
  */
-export function getAxiosInstance(): AxiosInstance {
+export function getAxiosInstance() {
   if (!axiosInstance) {
     const config = getConfig();
     axiosInstance = axios.create({
@@ -32,7 +32,7 @@ export function getAxiosInstance(): AxiosInstance {
 /**
  * Reset the Axios instance (useful for testing).
  */
-export function resetAxiosInstance(): void {
+export function resetAxiosInstance() {
   axiosInstance = null;
 }
 
